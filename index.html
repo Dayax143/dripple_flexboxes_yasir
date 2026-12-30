@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodly — Fresh food, delivered</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="logo">✿</span> Foodly</a>
+<nav class="navlinks"><a href="#">Home</a><a href="#menu">Menu⌄</a><a href="#services">Services⌄</a><a href="#offers">Offers</a></nav>
+<div class="navactions"><button class="iconbtn" aria-label="Search" onclick="document.querySelector('#menu').scrollIntoView()">⌕</button><button class="iconbtn cart-pill" aria-label="Cart" onclick="openCart()">🛒<span class="cart-count" id="cartCount">0</span></button><button class="outline" onclick="openCheckout()">Log in</button><button class="solid" onclick="openCheckout()">Sign up</button></div>
+</div></header>
+<main>
+<section class="wrap hero">
+<div><div class="eyebrow">Freshly made, just for you</div><h1><span>Bold Flavors,</span><br>Quick Service</h1><p>Discover fresh, flavorful dishes delivered straight to your door. Your favorite meals, made with care and served with a smile.</p><div class="hero-buttons"><a href="#menu" class="solid">Order Now</a><a href="#services" class="playlink"><span class="play">▶</span> Order Guide</a></div></div>
+<div class="hero-art"><div class="circle"></div><div class="bubble">This Foodly Special <span>♥</span></div><img class="hero-food" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt=""/>
+</div>
+</section>
+<section class="section categories"><div class="wrap"><div class="section-head"><div class="eyebrow">Our Offerings</div><h2>Food Categories We Serve</h2></div><div class="category-grid">
+<div class="category"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=400&q=80" alt="Main dishes"><h3>Main Dishes</h3><p>50 Items</p></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80" alt="Salads"><h3>Salads</h3><p>20 Items</p></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?auto=format&fit=crop&w=400&q=80" alt="Appetizers"><h3>Appetizers</h3><p>12 Items</p></div>
+<div class="category"><img src="https://images.unsplash.com/photo-1532634896-26909d0d4b4b?auto=format&fit=crop&w=400&q=80" alt="Beverages"><h3>Beverages</h3><p>40 Items</p></div>
+</div></div></section>
+<section class="section wrap services" id="services"><div class="chef-wrap"><div class="chef-circle"></div><img class="chef-img" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=700&q=80" alt="Chef preparing food"></div>
+<div><div class="eyebrow">Our Services</div><h2>Healthy &amp; Delicious Eats!</h2><p>We are dedicated to bringing you a wide variety of delicious and wholesome meals designed to satisfy your cravings without compromising your health. Our menu is thoughtfully created to provide the perfect balance of rich flavor and nutrition.</p><div class="service-list"><span><b>🛒</b> Online Order</span><span><b>◷</b> 24/7 Service</span><span><b>▣</b> Pre-reservation</span><span><b>♨</b> Super Chefs</span></div><a href="#menu" class="solid">Learn More</a></div></section>
+<section class="section menu-section" id="menu"><div class="wrap"><div class="section-head"><div class="eyebrow">Popular Menu</div><h2>Our Customer Favorites</h2><p style="color:var(--muted)">Fresh ingredients. Big flavor. Ready to order.</p></div><div class="menu-grid" id="menuGrid"></div></div></section>
+<section class="wrap promo" id="offers"><div><div class="eyebrow">Special offer</div><h2>Hungry? Your first order<br>comes with 15% off!</h2><p>Use code <strong>FOODLY15</strong> at checkout.</p></div><button class="solid" onclick="openCheckout()">Order &amp; Save →</button></section>
+</main>
+<footer><div class="wrap"><div class="footer-grid"><div><a class="brand" href="#"><span class="logo">✿</span> Foodly</a><p>Good food, good mood. We bring delicious meals and fresh flavors right to your doorstep.</p></div><div><h4>Quick Links</h4><a href="#menu">Our Menu</a><a href="#services">Services</a><a href="#offers">Offers</a></div><div><h4>Contact</h4><p>📍 Hargeisa, Somaliland<br>☎ +252 00 000 000<br>✉ hello@foodly.example</p></div></div><div class="copyright">© 2026 Foodly. Demo website — update contact details and menu before launch.</div></div></footer>
+<div class="modal-backdrop" id="cartModal" onclick="if(event.target===this)closeCart()"><div class="modal"><div class="modal-head"><h2>Your Order</h2><button class="close" onclick="closeCart()">✕</button></div><div id="cartItems" class="cart-items"></div><div class="total"><span>Total</span><span id="cartTotal">$0.00</span></div><button class="checkout" onclick="openCheckout()">Continue to checkout</button></div></div>
+<div class="modal-backdrop" id="checkoutModal" onclick="if(event.target===this)closeCheckout()"><div class="modal"><div class="modal-head"><h2>Checkout</h2><button class="close" onclick="closeCheckout()">✕</button></div><form id="orderForm"><div class="form-field"><label>Full name</label><input required name="name" placeholder="Your name"></div><div class="form-field"><label>Phone number</label><input required name="phone" type="tel" placeholder="+252 ..."></div><div class="form-field"><label>Delivery address</label><input required name="address" placeholder="Neighborhood / address"></div><div class="form-field"><label>Payment method</label><select name="payment"><option>Cash on delivery</option><option>Mobile money (ZAAD)</option><option>Card</option></select></div><div class="total"><span>Order total</span><span id="checkoutTotal">$0.00</span></div><button class="checkout" type="submit">Place Order</button></form><p style="font-size:12px;color:#888">Demo checkout: order is shown on this page only. Connect a backend/API to receive real orders.</p></div></div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+
+</body></html>
